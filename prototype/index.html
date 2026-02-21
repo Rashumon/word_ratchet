@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Word Ratchet Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
+    <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <p class="brand-kicker">Adaptive Literacy</p>
+        <h1>Word Ratchet</h1>
+      </div>
+      <div class="top-controls">
+        <label>
+          Profile
+          <select id="profileSelect" aria-label="Profile">
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+          </select>
+        </label>
+        <button id="reduceMotionBtn" class="ghost-btn" aria-pressed="false">Reduced Motion: Off</button>
+      </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <button class="tab is-active" data-tab="home">Home</button>
+      <button class="tab" data-tab="learn">Learn</button>
+      <button class="tab" data-tab="progress">Progress</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+
+    <main>
+      <section class="panel" id="homePanel">
+        <div class="home-grid">
+          <article class="card strong">
+            <h2>Ready for today?</h2>
+            <p>Session goal: 8 challenges across spelling, listening, and comprehension.</p>
+            <button id="startSessionBtn" class="primary-btn">Start Recommended Session</button>
+          </article>
+          <article class="card">
+            <h3>Modes</h3>
+            <div class="mode-list">
+              <button class="mode-pill" data-mode="word">Word Puzzle</button>
+              <button class="mode-pill" data-mode="audio">Audio Recognition</button>
+              <button class="mode-pill" data-mode="sentence">Sentence Builder</button>
+              <button class="mode-pill" data-mode="comprehension">Comprehension</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="learnPanel">
+        <div class="learn-layout">
+          <aside class="card">
+            <h3>Round Setup</h3>
+            <label>
+              Ability Level
+              <select id="abilitySelect">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate" selected>Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </label>
+            <label>
+              Mode
+              <select id="modeSelect">
+                <option value="word">Word Puzzle</option>
+                <option value="audio">Audio Recognition</option>
+                <option value="sentence">Sentence Builder</option>
+                <option value="comprehension">Comprehension</option>
+              </select>
+            </label>
+            <label class="inline-toggle">
+              <input type="checkbox" id="timePressureToggle" checked />
+              Time pressure enabled
+            </label>
+            <label class="inline-toggle">
+              <input type="checkbox" id="visualHintsToggle" checked />
+              Visual hints enabled
+            </label>
+          </aside>
+
+          <section class="card gameplay" aria-live="polite">
+            <p class="eyebrow" id="modeLabel">Word Puzzle</p>
+            <h2 id="promptTitle">Listen and spell the word</h2>
+            <p id="promptText">Target word category: weather. Use the audio cue and slot hints.</p>
+
+            <div class="audio-row">
+              <button id="playAudioBtn" class="ghost-btn">Play Audio Hint</button>
+              <button id="slowAudioBtn" class="ghost-btn">Slow Replay</button>
+              <span id="audioStatus">Audio ready</span>
+            </div>
+
+            <div class="slot-row" id="slotRow" aria-label="Letter slots"></div>
+
+            <div class="letter-bank" id="letterBank" aria-label="Letter bank"></div>
+
+            <div class="reveal-block">
+              <div class="reveal-header">
+                <strong>Progressive Reveal</strong>
+                <span id="timeElapsed">0s</span>
+              </div>
+              <div class="reveal-track" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
+                <div id="revealFill" class="reveal-fill"></div>
+              </div>
+              <ul id="hintList">
+                <li data-threshold="10">10s: starting letter appears.</li>
+                <li data-threshold="20">20s: syllable split appears.</li>
+                <li data-threshold="30">30s: directional clue appears.</li>
+              </ul>
+            </div>
+
+            <div class="actions">
+              <button id="requestHintBtn" class="ghost-btn">Request Hint (-5 pts)</button>
+              <button id="checkBtn" class="primary-btn">Check</button>
+              <button id="nextBtn" class="ghost-btn">Next Round</button>
+            </div>
+
+            <div id="feedback" class="feedback" role="status">Build your answer, then press Check.</div>
+          </section>
+
+          <aside class="card score">
+            <h3>Session Snapshot</h3>
+            <p><strong>Score:</strong> <span id="scoreValue">0</span></p>
+            <p><strong>Streak:</strong> <span id="streakValue">0</span></p>
+            <p><strong>Hints used:</strong> <span id="hintCountValue">0</span></p>
+            <p><strong>Current reveal:</strong> <span id="revealStage">None</span></p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="progressPanel">
+        <article class="card">
+          <h2>Progress Overview</h2>
+          <p>Weekly trend: spelling +12%, listening +9%, comprehension +6%.</p>
+          <div class="bars">
+            <div><span>Spelling</span><i style="--bar: 72%"></i></div>
+            <div><span>Listening</span><i style="--bar: 65%"></i></div>
+            <div><span>Comprehension</span><i style="--bar: 58%"></i></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel hidden" id="settingsPanel">
+        <article class="card">
+          <h2>Accessibility Settings</h2>
+          <label class="inline-toggle"><input type="checkbox" /> Dyslexia-friendly font mode</label>
+          <label class="inline-toggle"><input type="checkbox" checked /> High contrast hints</label>
+          <label class="inline-toggle"><input type="checkbox" checked /> Large touch targets</label>
+          <label>
+            Audio speed
+            <input type="range" min="60" max="120" value="100" />
+          </label>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
